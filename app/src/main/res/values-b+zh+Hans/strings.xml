@@ -909,5 +909,5 @@
     <string name="ui_raise_volume">提高 DAC 音量</string>
     <string name="ui_lower_string">将第 %1$d 弦降低半音</string>
     <string name="ui_raise_string">将第 %1$d 弦升高半音</string>
-    <string name="label_transcription_single_thread">单线程转录</string>
+    <string name="label_transcription_single_thread">单线程分离</string>
 </resources>

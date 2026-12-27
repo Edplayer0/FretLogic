@@ -924,5 +924,5 @@
     <string name="ui_raise_volume">Raise DAC volume</string>
     <string name="ui_lower_string">Lower string %1$d by a semitone</string>
     <string name="ui_raise_string">Raise string %1$d by a semitone</string>
-    <string name="label_transcription_single_thread">Single-thread transcription</string>
+    <string name="label_transcription_single_thread">Single-thread separation</string>
 </resources>
