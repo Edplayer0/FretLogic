@@ -17,6 +17,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Remove ARM64 aapt2 override for x86_64 runner
+        run: sed -i '/android.aapt2FromMavenOverride/d' gradle.properties
+
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug
 
