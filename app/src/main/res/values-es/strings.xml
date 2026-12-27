@@ -939,4 +939,5 @@
     <string name="ui_raise_volume">Subir el volumen del DAC</string>
     <string name="ui_lower_string">Bajar la cuerda %1$d un semitono</string>
     <string name="ui_raise_string">Subir la cuerda %1$d un semitono</string>
+    <string name="label_transcription_single_thread">Transcripción en un solo hilo</string>
 </resources>

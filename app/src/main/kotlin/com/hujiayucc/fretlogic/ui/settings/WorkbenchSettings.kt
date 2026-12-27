@@ -78,6 +78,9 @@ internal fun SettingsSheet(container: AppContainer, tuning: Tuning, applyLanguag
                 SettingMenu(R.string.label_performance_mode, performance, prefs.performance.ordinal) {
                     container.updatePreferences { p -> p.copy(performance = PerformanceMode.entries[it]) }
                 }
+                SettingSwitch(R.string.label_transcription_single_thread, prefs.transcriptionSingleThread) { value ->
+                    container.updatePreferences { it.copy(transcriptionSingleThread = value) }
+                }
                 SettingSwitch(R.string.label_glass_motion, prefs.glassMotion) { value -> container.updatePreferences { it.copy(glassMotion = value) } }
                 SettingSwitch(R.string.ui_haptic, prefs.hapticFeedback) { value ->
                     container.updatePreferences { it.copy(hapticFeedback = value) }

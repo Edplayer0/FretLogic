@@ -24,7 +24,8 @@ enum class SeparationMemoryRisk {
 
 class HtdemucsGuitarSeparator(
     private val context: Context?,
-    private val modelFile: File
+    private val modelFile: File,
+    private val singleThread: Boolean = true
 ) : StemSeparator, Closeable {
 
     companion object {
@@ -58,8 +59,13 @@ class HtdemucsGuitarSeparator(
         session?.let { return it }
         check(isModelAvailable()) { "HTDemucs model not installed: ${modelFile.absolutePath}" }
         val options = OrtSession.SessionOptions().apply {
-            val threads = min(4, max(1, Runtime.getRuntime().availableProcessors() / 2))
+            val threads = if (singleThread) {
+                1
+            } else {
+                min(4, max(1, Runtime.getRuntime().availableProcessors() / 2))
+            }
             setIntraOpNumThreads(threads)
+            setInterOpNumThreads(1)
             setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
         }
         return env.createSession(modelFile.absolutePath, options).also { session = it }

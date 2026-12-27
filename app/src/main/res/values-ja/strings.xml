@@ -909,4 +909,5 @@
     <string name="ui_raise_volume">DAC の音量を上げる</string>
     <string name="ui_lower_string">%1$d 弦を半音下げる</string>
     <string name="ui_raise_string">%1$d 弦を半音上げる</string>
+    <string name="label_transcription_single_thread">シングルスレッド文字起こし</string>
 </resources>

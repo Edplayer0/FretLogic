@@ -35,8 +35,17 @@ internal object TranscribePipelineFactory {
     fun createStemModelManager(context: Context): StemModelManager =
         StemModelManager(modelsDir(context))
 
-    fun createSeparator(context: Context): HtdemucsGuitarSeparator =
-        HtdemucsGuitarSeparator(context, createStemModelManager(context).defaultModelFile())
+    fun createSeparator(context: Context): HtdemucsGuitarSeparator {
+        val singleThread = runCatching {
+            (context.applicationContext as com.hujiayucc.fretlogic.FretLogicApplication)
+                .container.preferences.transcriptionSingleThread
+        }.getOrDefault(true)
+        return HtdemucsGuitarSeparator(
+            context,
+            createStemModelManager(context).defaultModelFile(),
+            singleThread = singleThread
+        )
+    }
 
     fun createLightRecomputePipeline(context: Context): TranscriptionPipeline {
         val noOpDecoder = object : AudioDecoder {
