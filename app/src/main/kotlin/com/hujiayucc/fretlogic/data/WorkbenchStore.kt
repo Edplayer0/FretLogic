@@ -80,7 +80,7 @@ data class WorkbenchPreferences(
     val bottomNavigationStyle: BottomNavigationStyle = BottomNavigationStyle.FIXED,
     val bottomNavigationAppearance: BottomNavigationAppearance = BottomNavigationAppearance.DEFAULT,
     val updateSource: UpdateSource = UpdateSource.WEBSITE,
-    val transcriptionSingleThread: Boolean = true
+    val transcriptionSingleThread: Boolean = false
 )
 
 internal enum class StorageHealth { OK, DAMAGED, INCOMPATIBLE, UNAVAILABLE }

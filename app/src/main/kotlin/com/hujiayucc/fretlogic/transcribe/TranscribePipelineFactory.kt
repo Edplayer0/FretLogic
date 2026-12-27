@@ -39,7 +39,7 @@ internal object TranscribePipelineFactory {
         val singleThread = runCatching {
             (context.applicationContext as com.hujiayucc.fretlogic.FretLogicApplication)
                 .container.preferences.transcriptionSingleThread
-        }.getOrDefault(true)
+        }.getOrDefault(false)
         return HtdemucsGuitarSeparator(
             context,
             createStemModelManager(context).defaultModelFile(),
